@@ -1,6 +1,6 @@
 # Erdős 1060 · Multiplicities of k σ(k)
 
-[Proof](proof.md) · [Research log](RESEARCH.md) · [Problem statement](https://www.erdosproblems.com/1060)
+[Proof](proof.md) · [Research log](RESEARCH.md) · [Submission record](SUBMISSION.md) · [Problem statement](https://www.erdosproblems.com/1060)
 
 Fahd AfwAllah · Partial result for external review · 21 December 2026
 
