@@ -18,7 +18,7 @@ For odd $n$ we may replace $0.265$ by $0.15346$.
 
 [Erdős problem 1060](https://www.erdosproblems.com/1060) asks whether the coefficient can tend to zero and also asks for a polylogarithmic bound. Both questions remain open here.
 
-The [discussion](https://www.erdosproblems.com/forum/thread/1060) records the squarefree injection, the reduction to powerful divisors and the odd-target variant. [Gyulev](https://github.com/gyulev2718-arch/erdos1060/blob/main/powerful_divisor_fibers_paper.pdf) uses the cutoff $k\le\sqrt n$ to give a coefficient about $0.3632703$. In the forum Osman gives half this coefficient for odd targets. See also the [July working report](https://erdosproblemaday.com/report/1060).
+[Kominers](https://scottkom.com/assets/articles/Kominers_ksigmak.pdf) uses the squarefree injection to obtain the powerful-divisor bound. See also [Noppakaew and Pongsriiam, Theorem 12](https://cs.uwaterloo.ca/journals/JIS/VOL26/Pongsriiam/pong43.pdf) and the [discussion](https://www.erdosproblems.com/forum/thread/1060). [Gyulev](https://github.com/gyulev2718-arch/erdos1060/blob/main/powerful_divisor_fibers_paper.pdf) uses the cutoff $k\le\sqrt n$ to give a coefficient about $0.3632703$. In the forum Osman gives half this coefficient for odd targets. See also the [July working report](https://erdosproblemaday.com/report/1060).
 
 We use divisibility of the **shifted** exponents of $k$ to define sets of choices containing at most one solution. A weighted sum over these sets gives a first bound. To improve it, we count how different primes constrain each other. Many disjoint constraints save weight in the first estimate. Few disjoint constraints make the solution easy to specify by a second encoding.
 
@@ -75,14 +75,10 @@ Set $\gamma=1/5$. We collect all numerical checks in Section 6.
 
 At a prime with $r_p=r$, partition the positive allowed exponents $e\le r$ by the part of $e+1$ left after removing all factors $b+1$. Each class is a chain. Include 0 in **every** chain. Give a chain whose least positive exponent is $i$ weight $x^{i/b}$. If the total is below 1, add a singleton chain consisting of 0 with the missing weight. Write $Z_r$ for the resulting total.
 
-A prime is critical if its $r_p$ is in the last column. We use
+A prime is critical if its $r_p$ is in the last column. Let $d_r$ be 0 for critical $r$ and $\delta$ otherwise. We use
 
 ```math
- Z_r\le
- \begin{cases}
- \exp(\alpha r)&\text{for critical }r,\\
- \exp((\alpha-\delta)r)&\text{otherwise}.
- \end{cases}
+ Z_r\le \exp((\alpha-d_r)r).
  \tag{2}
 ```
 
@@ -96,7 +92,7 @@ On the critical primes draw a directed edge $p\to q$ for distinct $p,q$ whenever
  q\mid\sigma(p^i)
 ```
 
-for some least positive exponent $i$ of a chain at $p$. Take any maximal matching ignoring directions, retaining one witnessing direction and one $i$ for each matched pair. Let $m$ be its size. Maximality means there are no edges between unmatched vertices.
+for some least positive exponent $i$ of a chain at $p$. For the entire family fix one maximal matching ignoring directions, retaining one witnessing direction and one $i$ for each matched pair. Let $m$ be its size. Maximality means there are no edges between unmatched vertices.
 
 For a matched $p\to q$ start with product weights for the two chains. Reduce the weight of the single pair consisting of the $i$-chain at $p$ and the top chain at $q$ by
 
@@ -106,13 +102,16 @@ For a matched $p\to q$ start with product weights for the two chains. Reduce the
 
 This is nonnegative reweighting, with new total $(1-\rho)Z_{r_p} Z_{r_q}$. We claim that every exponent pair arising in a solution retains at least the product of the coverage bounds in Section 3, including the exceptional bonuses.
 
-* For two positive exponents the reduced pair is impossible. Indeed $i+1\mid e_p+1$ implies $\sigma(p^i)\mid\sigma(p^{e_p})$. If $e_q=r_q$ then $q^{r_q+1}\mid k\sigma(k)$.
-* When one exponent is zero, the weight at that coordinate before reduction is its full total. For either order $r,s$ of two critical indices we have
-  ```math
-  \rho Z_r Z_s\le (Z_r-1)x^{s/b}.
-  \tag{3}
-  ```
-  Thus with zero at $r$ the remaining coverage is at least the original covering weight at the positive coordinate $s$, since that weight is at least $x^{s/b}$. With both exponents zero it is at least 1.
+For two positive exponents the reduced pair is impossible. Indeed $i+1\mid e_p+1$ implies $\sigma(p^i)\mid\sigma(p^{e_p})$. If $e_q=r_q$ then $q^{r_q+1}\mid k\sigma(k)$.
+
+When one exponent is zero, the weight at that coordinate before reduction is its full total. For either order $r,s$ of two critical indices we have
+
+```math
+ \rho Z_r Z_s\le (Z_r-1)x^{s/b}.
+ \tag{3}
+```
+
+Thus with zero at $r$ the remaining coverage is at least the original covering weight at the positive coordinate $s$, since that weight is at least $x^{s/b}$. With both exponents zero, (3) gives $Z_r Z_s-D\ge Z_s\ge1$.
 
 Use these pair weights and the original single weights on all other primes, multiplying over disjoint blocks. Write $W$ for the sum of $r_p$ over noncritical primes in $P$, and $s(k)$ for the number of exceptional exponents at critical primes. By (1) the weight covering any solution $k$ is at least $\exp(-\beta L/2+\gamma s(k))$. No box covers two solutions. Summing and using (2) gives
 
@@ -145,7 +144,7 @@ As there are at most $L$ unmatched primes, summing over the subsets that record 
 
 This only charges exceptions on unmatched vertices, an upper bound since the weight decreases with $s(k)$.
 
-Hölder's inequality bounds $|\mathcal F|^{K+1}$ by the $K$th power of the left side of (4) times the left side of (5). The dependence on $W$ and $m$ drops out since
+Hölder's inequality bounds $|\mathcal F|^{K+1}$ by the product of the left side of (4) raised to power $K$ and the left side of (5). The dependence on $W$ and $m$ drops out since
 
 ```math
  2\exp(-K\delta)\le1,\qquad J^2(1-\rho)^K\le1 .
